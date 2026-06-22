@@ -1,0 +1,83 @@
+<style>
+    /*ここにデザイン(CSS)を書く*/
+    h1{color:#ff6b6b;}
+    button{background-color:#4dabf7;
+        color:white;
+        padding:10px 20px;
+        border: none;
+        border-radius:5px;
+        font-size:16px;
+        corsor: pointer;
+        margin:5px;}
+    
+    .stopwatch-container{
+        background-color: #f1f3f5;
+        padding: 20px;
+        border-radius: 10px;
+        display: inline-block;
+        text-align:center;
+        margin-top: 20px;
+    }
+    .timer-display{
+        font-size: 48px;
+        font-weight:bold;
+        color: #343a40;
+        margin-bottom: 20px;
+        font-family:monospace;
+    }
+    </style>
+
+<h1>初めてのアプリ開発</h1>
+<p>私のストップウォッチをここに作ります!</p>
+
+<div class="stopwatch-container">
+    <div class="timer-display">00:00:00</div>
+    <div class="button-container">
+        <button>スタート</button>
+        <button>ストップ</button>
+        <button>リセット</button>
+    </div>
+</div>
+
+<script>
+    const timerDisplay=document.querySelector('.timer-display');
+    const startButton=document.querySelector('.button-container button:nth-child(1)');
+    const stopButton=document.querySelector('.button-container button:nth-child(2)');
+    const resetButton=document.querySelector('.button-container button:nth-child(3)');
+
+    let timerId=null;
+    let seconds=0;
+
+    function updateDisplay(){
+      const s = seconds%60;
+      const m = Math.floor(seconds/60)%60;
+      const h =Math.floor(seconds/3600);
+
+      const displayH= String(h).padStart(2,'0');
+      const displayM=String(m).padStart(2,'0');
+      const displayS=String(s).padStart(2,'0');
+
+      timerDisplay.textContent=`${displayH}:${displayM}:${displayS}`;
+        }
+
+      startButton.addEventListener('click',()=>{
+        if(timerId !== null)return;
+
+        timerId = setInterval(() =>{
+          seconds++;
+          updateDisplay();
+      },1000);
+    });
+
+    stopButton.addEventListener('click',()=>{
+      clearInterval(timerId);
+      timerId=null;
+    });
+
+    resetButton.addEventListener('click',()=>{
+      clearInterval(timerId);
+      timerId=null;
+      seconds=0;
+      updateDisplay();
+    });
+</script>
